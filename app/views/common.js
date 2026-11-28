@@ -2,10 +2,10 @@
 import { META, INDICATORS } from '../data.js';
 import { compactNum, money, pct, fixed, int } from '../format.js';
 
-export function series(code) {
+export function series(code, color, opts = {}) {
   const s = INDICATORS[code];
   if (!s) throw new Error(`Unknown indicator: ${code}`);
-  return { code, label: s.name, unit: s.unit, years: s.years, values: s.values, color: s.color };
+  return { ...opts, code, label: s.name, unit: s.unit, years: s.years, values: s.values, color: opts.color || color || s.color || '#f3b73f' };
 }
 export function head(kicker, title, text) {
   return `<section class="chapter-head"><p class="eyebrow green">${kicker}</p><h1>${title}</h1><p class="lead">${text}</p></section>`;
